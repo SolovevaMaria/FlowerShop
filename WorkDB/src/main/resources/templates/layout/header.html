@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FlowerShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+<body class="home-page">
+<header data-is-authenticated="${isAuthenticated ? 'true' : 'false'}">
+    <div class="container header-container">
+        <div class="logo-section">
+            <a th:href="@{/}" class="logo">FlowerShop</a>
+        </div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Главная</a></li>
+                <li><a th:href="@{/bouquets}">Букеты</a></li>
+                <li><a th:href="@{/flowers}">Собрать букет</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <div class="cart-icon">
+                <a th:href="@{/basket}" class="nav-link cart-icon">
+                    🧺
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+
+            <div class="profile-icon">
+                <a th:if="${isAuthenticated}"
+                   th:href="@{/auth/profile}"
+                   class="nav-link"
+                   th:title="${username}">👤</a>
+                <a th:unless="${isAuthenticated}"
+                   th:href="@{/auth/login}"
+                   class="nav-link">👤</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<script th:src="@{/js/main.js}"></script>
+
+<script th:src="@{/js/cart.js}"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Все букеты - Flower Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+
+<body>
+<header th:replace="~{layout/header :: header}"></header>
+
+<section class="hero" style="margin-top: 80px; position: relative; overflow: hidden;">
+    <div class="container">
+        <div class="flower-background">
+            <div class="flower petal1">🌸</div>
+            <div class="flower petal2">🌺</div>
+            <div class="flower petal3">🌼</div>
+            <div class="flower petal4">🌷</div>
+            <div class="flower petal5">💮</div>
+            <div class="flower petal6">🏵️</div>
+            <div class="flower petal7">🌸</div>
+            <div class="flower petal8">🌺</div>
+            <div class="flower petal9">🌼</div>
+            <div class="flower petal10">🌷</div>
+            <div class="flower petal11">💮</div>
+            <div class="flower petal12">🏵️</div>
+        </div>
+        <h1 class="balloon-text">Все букеты</h1>
+        <p>Широкий выбор свежих цветов для любого случая</p>
+    </div>
+</section>
+
+<section class="breadcrumbs">
+    <div class="container">
+    </div>
+</section>
+
+<section class="filters-section">
+    <div class="container">
+        <div class="filters-container inline-filters">
+            <div class="filter-group inline">
+                <label for="price-filter" class="inline-label">Цена:</label>
+                <select id="price-filter" class="filter-select inline-select">
+                    <option value="all">Любая цена</option>
+                    <option value="0-2000">до ₽2000</option>
+                    <option value="2000-3000">₽2000 - ₽3000</option>
+                    <option value="3000-5000">₽3000 - ₽5000</option>
+                    <option value="5000+">свыше ₽5000</option>
+                </select>
+            </div>
+
+            <div class="filter-group inline">
+                <label for="sort-filter" class="inline-label">Сортировка:</label>
+                <select id="sort-filter" class="filter-select inline-select">
+                    <option value="popular">По популярности</option>
+                    <option value="price-low">Цена по возрастанию</option>
+                    <option value="price-high">Цена по убыванию</option>
+                    <option value="name">По названию</option>
+                </select>
+            </div>
+
+            <div class="filter-group inline">
+                <button class="btn filter-btn inline-btn">Применить фильтры</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="main-content products-page">
+    <div class="container">
+        <div class="products-grid">
+            <div th:each="bouquet : ${bouquets}" class="product-card"
+                 th:data-id="${bouquet.id}" data-type="BOUQUET">
+
+                <div class="product-image">
+                    <img th:if="${bouquet.photo}"
+                         th:src="@{${bouquet.photo}}"
+                         th:alt="${bouquet.bouquetName}"
+                         onerror="this.src='/images/placeholder.jpg'">
+                    <img th:unless="${bouquet.photo}"
+                         th:src="@{/images/placeholder.jpg}"
+                         th:alt="${bouquet.bouquetName}">
+                </div>
+
+                <div class="product-info">
+                    <h3 class="product-title" th:text="${bouquet.bouquetName ?: 'Букет'}">
+                        Название букета
+                    </h3>
+
+                    <p class="product-description"
+                       th:text="${bouquet.descriptionBouquet ?: 'Красивый букет цветов'}">
+                        Описание букета
+                    </p>
+
+                    <div class="product-price-container">
+                        <div class="product-price" th:text="'₽' + ${bouquet.price}">
+                            ₽0
+                        </div>
+
+                        <button class="add-to-cart"
+                                th:data-product-id="${bouquet.id}"
+                                th:data-product-name="${bouquet.bouquetName}"
+                                th:data-product-price="${bouquet.price != null ? bouquet.price : 0}"
+                                th:data-product-type="BOUQUET"
+                                th:data-product-image="${bouquet.photo != null ? bouquet.photo : ''}"
+                                onclick="addToCart(this)">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${bouquets == null or #lists.isEmpty(bouquets)}"
+             class="no-products text-center py-5">
+            <p>😔 Букеты временно отсутствуют</p>
+            <p class="text-muted">Мы скоро добавим новые красивые букеты!</p>
+        </div>
+
+        <div th:if="${bouquets == null or #lists.isEmpty(bouquets)}" class="no-products text-center py-5">
+            <p>Букеты временно отсутствуют</p>
+        </div>
+
+        <div class="pagination-container" th:if="${totalPages > 1}">
+            <div class="pagination">
+                <a th:href="@{/bouquets(page=${currentPage - 1})}"
+                   class="pagination-btn pagination-prev"
+                   th:classappend="${currentPage == 0} ? 'disabled' : ''">
+                    ‹ Назад
+                </a>
+
+                <div class="pagination-numbers">
+                    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                        <a th:href="@{/bouquets(page=${i})}"
+                           class="pagination-number"
+                           th:classappend="${i == currentPage} ? 'active' : ''"
+                           th:text="${i + 1}">
+                        </a>
+                    </span>
+                </div>
+
+                <a th:href="@{/bouquets(page=${currentPage + 1})}"
+                   class="pagination-btn pagination-next"
+                   th:classappend="${currentPage == totalPages - 1} ? 'disabled' : ''">
+                    Вперед ›
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{layout/footer :: footer}"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/cart.js}"></script>
+<script th:src="@{/js/products.js}"></script>
+<script th:src="@{/js/pagination.js}"></script>
+<script>
+    function changePage(newPage) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('page', newPage);
+        window.location.href = url.toString();
+    }
+</script>
+</body>
+</html>
+

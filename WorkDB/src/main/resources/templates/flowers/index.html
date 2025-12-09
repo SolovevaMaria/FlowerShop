@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+<body>
+
+<header th:replace="~{layout/header :: header}"></header>
+
+<section class="hero" style="margin-top: 60px; padding: 60px 0 40px;">
+    <div class="container">
+        <div class="flower-background">
+            <div class="flower petal1">🌸</div>
+            <div class="flower petal2">🌺</div>
+            <div class="flower petal3">🌼</div>
+            <div class="flower petal4">🌷</div>
+            <div class="flower petal5">💮</div>
+            <div class="flower petal6">🏵️</div>
+            <div class="flower petal7">🌸</div>
+            <div class="flower petal8">🌺</div>
+            <div class="flower petal9">🌼</div>
+            <div class="flower petal10">🌷</div>
+            <div class="flower petal11">💮</div>
+            <div class="flower petal12">🏵️</div>
+        </div>
+
+        <h1 class="balloon-text">Свежие цветы</h1>
+        <p>Местные цветы, выращенные с любовью и заботой.</p>
+        <a th:href="@{/bouquets}" class="btn">КУПИТЬ СЕЙЧАС</a>
+    </div>
+</section>
+
+<section class="products-page">
+    <div class="container">
+        <h2 class="section-title text-center mb-5">Популярные букеты</h2>
+
+        <div class="products-grid">
+            <div th:each="bouquet : ${bouquets}"
+                 th:if="${bouquetStat.count <= 3 and bouquets != null and not #lists.isEmpty(bouquets)}"
+                 class="product-card" th:data-id="${bouquet.id}" data-type="BOUQUET">
+
+                <div class="product-image">
+                    <img th:if="${bouquet.photo}"
+                         th:src="@{${bouquet.photo}}"
+                         th:alt="${bouquet.bouquetName}"
+                         style="width: 100%; height: 200px; object-fit: cover;"
+                         onerror="this.src='/images/placeholder.jpg'">
+                    <img th:unless="${bouquet.photo}"
+                         th:src="@{/images/placeholder.jpg}"
+                         th:alt="${bouquet.bouquetName}"
+                         style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+
+                <div class="product-info">
+                    <h3 class="product-title" th:text="${bouquet.bouquetName}">Название букета</h3>
+                    <p class="product-description" th:text="${bouquet.descriptionBouquet}">Описание букета</p>
+                    <div class="product-price" th:text="'₽' + ${bouquet.price}">Цена</div>
+                </div>
+            </div>
+
+            <div th:if="${bouquets == null or #lists.isEmpty(bouquets)}" class="no-products text-center py-5" style="grid-column: 1 / -1;">
+                <p>Букеты временно отсутствуют</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a th:href="@{/bouquets}" class="btn">Смотреть все букеты</a>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Собери свой букет</h2>
+                <p>Выбери цветы и оформление для них</p>
+                <p>Создай свой уникальный букет</p>
+                <a th:href="@{/flowers}" class="btn">Собрать</a>
+            </div>
+
+            <div class="about-image">
+                <img th:src="@{/images/9.jpeg}" alt="Сборка букета">
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{layout/footer :: footer}"></footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('DOM загружен, инициализируем компоненты...');
+        if (typeof loadComponents === 'function') {
+            loadComponents();
+        } else {
+            console.error('loadComponents function not found!');
+        }
+    });
+</script>
+<script src="https://kit.fontawesome.com/f90c8ac1d9.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/cart.js"></script>
+<script src="/js/pagination.js"></script>
+</body>
+</html>

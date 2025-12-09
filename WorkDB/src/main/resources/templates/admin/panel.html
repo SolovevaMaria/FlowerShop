@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора - Flower Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --danger-color: #f56565;
+            --danger-hover: #ed64a6;
+            --success-color: #48bb78;
+            --warning-color: #ed8936;
+            --info-color: #4299e1;
+            --light-bg: #f8f9ff;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --dark: #343a40;
+            --shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7ff 0%, #e6e9ff 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .admin-header h1 {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .admin-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .admin-header .username {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .stats-container {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            animation: fadeIn 1s ease;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(102, 126, 234, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .stat-icon.users { color: var(--primary-color); }
+        .stat-icon.bouquets { color: var(--secondary-color); }
+        .stat-icon.orders { color: var(--success-color); }
+        .stat-icon.flowers { color: var(--warning-color); }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .admin-menu {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease;
+        }
+
+        .admin-menu-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .admin-menu-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 3px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.25);
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.7s;
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .menu-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .menu-item:hover .menu-icon {
+            color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+
+        .menu-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .menu-description {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 8px;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover .menu-description {
+            color: var(--secondary-color);
+        }
+
+        .logout-container {
+            text-align: center;
+            margin-top: 40px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, var(--danger-color), var(--danger-hover));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(245, 101, 101, 0.3);
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(245, 101, 101, 0.4);
+            color: white;
+        }
+
+        /* Анимации */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .admin-header h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-card {
+                padding: 20px 15px;
+            }
+
+            .menu-item {
+                padding: 20px 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="admin-container">
+    <div class="admin-header">
+        <h1>Панель администратора</h1>
+        <p>Добро пожаловать, <span class="username" th:text="${username}">Администратор</span>!</p>
+    </div>
+    <div class="stats-container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-users stat-icon users"></i>
+                <span class="stat-number" th:text="${totalUsers}">0</span>
+                <span class="stat-label">Пользователей</span>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-spa stat-icon bouquets"></i>
+                <span class="stat-number" th:text="${totalBouquets}">0</span>
+                <span class="stat-label">Букетов</span>
+            </div>
+
+            <div class="stat-card">
+                <i class="fas fa-leaf stat-icon flowers"></i>
+                <span class="stat-number" th:text="${totalFlowers}">0</span>
+                <span class="stat-label">Цветов</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-menu">
+        <h3 class="admin-menu-title">Управление контентом</h3>
+
+        <div class="menu-grid">
+            <a th:href="@{/admin/users}" class="menu-item">
+                <i class="fas fa-user-cog menu-icon"></i>
+                <span class="menu-text">Пользователи</span>
+                <span class="menu-description">Управление пользователями и правами</span>
+            </a>
+
+            <a th:href="@{/admin/bouquets}" class="menu-item">
+                <i class="fas fa-flower menu-icon"></i>
+                <span class="menu-text">Букеты</span>
+                <span class="menu-description">Добавление и редактирование букетов</span>
+            </a>
+
+            <a th:href="@{/admin/flowers}" class="menu-item">
+                <i class="fas fa-seedling menu-icon"></i>
+                <span class="menu-text">Цветы</span>
+                <span class="menu-description">Управление каталогом цветов</span>
+            </a>
+
+            <a th:href="@{/admin/feed}" class="menu-item">
+                <i class="fas fa-ribbon menu-icon"></i>
+                <span class="menu-text">Ленты</span>
+                <span class="menu-description">Управление лентами для букетов</span>
+            </a>
+
+            <a th:href="@{/admin/papers}" class="menu-item">
+                <i class="fas fa-scroll menu-icon"></i>
+                <span class="menu-text">Бумага</span>
+                <span class="menu-description">Управление упаковочной бумагой</span>
+            </a>
+
+            <a th:href="@{/admin/orders}" class="menu-item">
+                <i class="fas fa-clipboard-list menu-icon"></i>
+                <span class="menu-text">Заказы</span>
+                <span class="menu-description">Просмотр и обработка заказов</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="logout-container">
+        <form th:action="@{/auth/logout}" method="post">
+            <button type="submit" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                Выйти из системы
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            const originalValue = parseInt(stat.textContent);
+            if (originalValue > 0) {
+
+                animateCounter(stat, originalValue);
+            }
+        });
+    });
+
+    function animateCounter(element, finalValue) {
+        let current = 0;
+        const increment = finalValue / 30;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= finalValue) {
+                current = finalValue;
+                clearInterval(timer);
+            }
+            element.textContent = Math.floor(current);
+        }, 30);
+    }
+</script>
+</body>
+</html>
+

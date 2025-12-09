@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ленты для букетов - Flower Shop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+<body>
+
+<header th:replace="~{layout/header :: header}"></header>
+
+<section class="hero">
+    <div class="container">
+        <div class="flower-background">
+            <div class="flower petal1">🎀️</div>
+            <div class="flower petal2">🌺</div>
+            <div class="flower petal3">🎗️</div>
+            <div class="flower petal4">🌷</div>
+            <div class="flower petal5">💮</div>
+            <div class="flower petal6">🎀</div>
+            <div class="flower petal7">🌸</div>
+            <div class="flower petal8">🌺</div>
+            <div class="flower petal9">🌼</div>
+            <div class="flower petal10">🌷</div>
+            <div class="flower petal11">🎗️</div>
+            <div class="flower petal12">🏵️</div>
+        </div>
+
+        <h1 class="balloon-text">Ленты</h1>
+        <p>Широкий выбор декоративных лент для оформления Ваших букетов</p>
+    </div>
+</section>
+
+<section class="breadcrumbs">
+    <div class="container">
+
+    </div>
+</section>
+
+<div class="container">
+    <div class="btn-group">
+        <a th:href="@{/flowers}" class="btn btn-outline">Цветы</a>
+        <a th:href="@{/feed}" class="btn btn-outline active">Ленты</a>
+        <a th:href="@{/papers}" class="btn btn-outline">Упаковочная бумага</a>
+    </div>
+</div>
+
+<main class="main-content products-page">
+    <div class="container">
+        <div class="products-grid">
+            <div th:each="feed : ${feeds}" class="product-card"
+                 th:data-id="${feed.id}" data-type="FEED">
+                <div class="product-image">
+                    <img th:if="${feed.photo}"
+                         th:src="@{${feed.photo}}"
+                         th:alt="${feed.feed}"
+                         style="width: 100%; height: 200px; object-fit: cover;">
+                    <img th:unless="${feed.photo}"
+                         th:src="@{/images/placeholder.jpg}"
+                         th:alt="${feed.feed}"
+                         style="width: 100%; height: 200px; object-fit: cover;">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title" th:text="${feed.feed}">Название ленты</h3>
+                    <div class="product-price" th:text="'₽' + ${feed.price}">₽0</div>
+
+                    <button class="btn btn-primary add-to-cart"
+                            th:data-product-id="${feed.id}"
+                            th:data-product-name="${feed.feed}"
+                            th:data-product-price="${feed.price != null ? feed.price : 0}"
+                            th:data-product-type="FEED"
+                            th:data-product-image="${feed.photo != null ? feed.photo : ''}">
+                        В корзину
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${feeds == null or #lists.isEmpty(feeds)}" class="no-products text-center py-5">
+            <p>Ленты временно отсутствуют</p>
+        </div>
+
+        <div class="pagination-container" th:if="${totalPages > 1}">
+            <div class="pagination">
+                <!-- Кнопка "Назад" -->
+                <a th:href="@{/feeds(page=${currentPage - 1})}"
+                   class="pagination-btn pagination-prev"
+                   th:classappend="${currentPage == 0} ? 'disabled' : ''">
+                    ‹ Назад
+                </a>
+
+                <div class="pagination-numbers">
+                    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                        <a th:href="@{/feeds(page=${i})}"
+                           class="pagination-number"
+                           th:classappend="${i == currentPage} ? 'active' : ''"
+                           th:text="${i + 1}">
+                        </a>
+                    </span>
+                </div>
+
+                <a th:href="@{/feeds(page=${currentPage + 1})}"
+                   class="pagination-btn pagination-next"
+                   th:classappend="${currentPage == totalPages - 1} ? 'disabled' : ''">
+                    Вперед ›
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{layout/footer :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+<script th:src="@{/js/cart.js}"></script>
+<script th:src="@{/js/pagination.js}"></script>
+<script>
+    function changePage(newPage) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('page', newPage);
+        window.location.href = url.toString();
+    }
+</script>
+</body>
+</html>
