@@ -71,7 +71,7 @@ public List<BouquetsDTO> getAllBouquets() {
         bouquet.setPrice(bouquetDTO.getPrice());
 
         if (bouquetDTO.getPhoto() != null && !bouquetDTO.getPhoto().isEmpty()) {
-            bouquet.setPhoto(bouquetDTO.getPhoto()); // Просто сохраняем Base64 строку
+            bouquet.setPhoto(bouquetDTO.getPhoto());
         }
 
         Bouquets savedBouquet = bouquetRepository.save(bouquet);
@@ -87,7 +87,7 @@ public List<BouquetsDTO> getAllBouquets() {
         bouquet.setPrice(bouquetDTO.getPrice());
 
         if (bouquetDTO.getPhoto() != null && !bouquetDTO.getPhoto().isEmpty()) {
-            bouquet.setPhoto(bouquetDTO.getPhoto()); // Просто сохраняем Base64 строку
+            bouquet.setPhoto(bouquetDTO.getPhoto());
         }
 
         Bouquets updatedBouquet = bouquetRepository.save(bouquet);
@@ -188,8 +188,8 @@ public List<BouquetsDTO> getAllBouquetsDTO() {
     private BouquetsDTO convertToDTO(Bouquets bouquet) {
         BouquetsDTO dto = new BouquetsDTO();
         dto.setId(bouquet.getId());
-        dto.setBouquetName(bouquet.getBouquetName()); // ✅ СЕТТЕР ЕСТЬ
-        dto.setDescriptionBouquet(bouquet.getDescriptionBouquet()); // ✅ СЕТТЕР ЕСТЬ
+        dto.setBouquetName(bouquet.getBouquetName());
+        dto.setDescriptionBouquet(bouquet.getDescriptionBouquet());
         dto.setPrice(bouquet.getPrice());
         dto.setPhoto(bouquet.getPhoto());
         return dto;

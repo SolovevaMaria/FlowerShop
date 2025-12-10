@@ -142,15 +142,14 @@ public List<PapersDTO> getAllPapersDTO() {
         dto.setPaper(paper.getPaper());
         dto.setPrice(paper.getPrice());
         dto.setPhoto(paper.getPhoto());
-        dto.setDescription("Упаковочная бумага для букетов"); // Добавьте описание
-
+        dto.setDescription("Упаковочная бумага для букетов");
         return dto;
     }
 
     public Page<PapersDTO> getAllPapersPaginated(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<Papers> papersPage = paperRepository.findAll(pageable);
-        return papersPage.map(paper -> convertToDTO(paper)); // lambda
+        return papersPage.map(paper -> convertToDTO(paper));
     }
 
     public long getTotalPapersCount() {

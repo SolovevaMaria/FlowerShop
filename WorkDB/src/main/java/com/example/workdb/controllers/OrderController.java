@@ -46,7 +46,6 @@ public class OrderController {
             System.out.println("Email: " + orderData.get("email"));
             System.out.println("Total amount: " + orderData.get("totalAmount"));
 
-            // Просто возвращаем успех
             return ResponseEntity.ok(Map.of(
                     "success", true,
                     "orderId", "TEST_" + System.currentTimeMillis(),

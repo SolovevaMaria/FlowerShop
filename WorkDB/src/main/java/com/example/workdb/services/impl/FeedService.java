@@ -121,7 +121,7 @@ public class FeedService {
     public List<FeedsDTO> getFeedByPriceRange(Double minPrice, Double maxPrice) {
         return feedRepository.findAll().stream()
                 .filter(feed -> {
-                    Double price = feed.getPrice(); // Получаем Double напрямую
+                    Double price = feed.getPrice();
                     return price != null && price >= minPrice && price <= maxPrice;
                 })
                 .map(this::convertToDTO)

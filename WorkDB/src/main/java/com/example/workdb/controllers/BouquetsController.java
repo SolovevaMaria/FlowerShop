@@ -1,4 +1,3 @@
-
 package com.example.workdb.controllers;
 
 import com.example.workdb.DTOs.BasketItemDTO;
@@ -12,7 +11,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -33,11 +31,8 @@ public String getAllBouquets(
         Authentication authentication,
         Model model) {
 
-    System.out.println("=== CONTROLLER DEBUG START ===");
-
     Page<BouquetsDTO> bouquetsPage = bouquetService.getAllBouquetsPaginated(page, size);
 
-    System.out.println("=== PAGINATION DEBUG ===");
     System.out.println("Page: " + page + ", Size: " + size);
     System.out.println("Total pages: " + bouquetsPage.getTotalPages());
     System.out.println("Total items: " + bouquetsPage.getTotalElements());

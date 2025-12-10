@@ -18,7 +18,7 @@ public class PapersController {
 
     @GetMapping
     public String getAllPapers(
-             @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "9") int size,
             Authentication authentication,
             Model model) {
@@ -30,7 +30,7 @@ public class PapersController {
         model.addAttribute("totalItems", papersPage.getTotalElements());
 
         if (authentication != null && authentication.isAuthenticated() &&
-            !authentication.getName().equals("anonymousUser")) {
+                !authentication.getName().equals("anonymousUser")) {
             model.addAttribute("username", authentication.getName());
             model.addAttribute("isAuthenticated", true);
             boolean isAdmin = authentication.getAuthorities().stream()
@@ -43,7 +43,6 @@ public class PapersController {
 
         return "flowers/sborkaPakage";
     }
-
 
     @GetMapping("/search")
     public String searchPapers(

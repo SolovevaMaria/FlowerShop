@@ -22,11 +22,9 @@ public class BasketController {
 @ResponseBody
 public ResponseEntity<String> addToBasket(@RequestBody BasketItemDTO itemDTO) {
     try {
-        System.out.println("Adding item to basket: " + itemDTO);
         basketService.addToBasket(itemDTO);
         return ResponseEntity.ok("Товар добавлен в корзину");
     } catch (Exception e) {
-        System.out.println("Error adding to basket: " + e.getMessage());
         e.printStackTrace();
         return ResponseEntity.badRequest().body("Ошибка: " + e.getMessage());
     }
@@ -37,7 +35,6 @@ public ResponseEntity<String> addToBasket(@RequestBody BasketItemDTO itemDTO) {
             BascketDTO basket = basketService.getCurrentBasket();
             model.addAttribute("basket", basket);
 
-            System.out.println("=== BASKET CONTROLLER ===");
             System.out.println("Basket items: " + (basket.getItems() != null ? basket.getItems().size() : 0));
             System.out.println("Total amount: " + basket.getTotalAmount());
             System.out.println("Total items: " + basket.getTotalItems());

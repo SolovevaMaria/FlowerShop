@@ -82,7 +82,6 @@
 
         <div class="pagination-container" th:if="${totalPages > 1}">
             <div class="pagination">
-                <!-- Кнопка "Назад" -->
                 <a th:href="@{/flowers(page=${currentPage - 1})}"
                    class="pagination-btn pagination-prev"
                    th:classappend="${currentPage == 0} ? 'disabled' : ''">

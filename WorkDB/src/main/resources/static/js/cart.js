@@ -1,11 +1,9 @@
 console.log('=== LOADING CART.JS ===');
 
-document.addEventListener('click', function(e) {
-    if (e.target.classList.contains('add-to-cart') ||
-        e.target.closest('.add-to-cart')) {
+document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('add-to-cart') || e.target.closest('.add-to-cart')) {
 
-        const button = e.target.classList.contains('add-to-cart') ?
-            e.target : e.target.closest('.add-to-cart');
+        const button = e.target.classList.contains('add-to-cart') ? e.target : e.target.closest('.add-to-cart');
 
         e.preventDefault();
         e.stopPropagation();
@@ -24,19 +22,11 @@ document.addEventListener('click', function(e) {
             }
         }
         console.log('Adding to cart:', {
-            id: productId,
-            name: productName,
-            price: productPrice,
-            type: productType,
-            description: productDescription
+            id: productId, name: productName, price: productPrice, type: productType, description: productDescription
         });
 
         addToBasket({
-            id: productId,
-            name: productName,
-            price: productPrice,
-            type: productType,
-            description: productDescription
+            id: productId, name: productName, price: productPrice, type: productType, description: productDescription
         }, button);
     }
 });
@@ -46,9 +36,7 @@ function addToBasket(product, button = null) {
         console.log('Adding to basket:', product);
 
         let basket = JSON.parse(localStorage.getItem('basket')) || {
-            items: [],
-            totalItems: 0,
-            totalAmount: 0
+            items: [], totalItems: 0, totalAmount: 0
         };
 
         if (!Array.isArray(basket.items)) {
@@ -57,9 +45,7 @@ function addToBasket(product, button = null) {
 
         const uniqueId = `${product.type}_${product.id}`;
 
-        const existingIndex = basket.items.findIndex(item =>
-            item.uniqueId === uniqueId
-        );
+        const existingIndex = basket.items.findIndex(item => item.uniqueId === uniqueId);
 
         if (existingIndex !== -1) {
             basket.items[existingIndex].quantity += 1;
@@ -124,12 +110,9 @@ function sendToServerBasket(product) {
         console.log('Sending to server:', basketItemDTO);
 
         fetch('/basket/add', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-Requested-With': 'XMLHttpRequest'
-            },
-            body: JSON.stringify(basketItemDTO)
+            method: 'POST', headers: {
+                'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest'
+            }, body: JSON.stringify(basketItemDTO)
         })
             .then(response => {
                 if (!response.ok) {
@@ -155,9 +138,8 @@ function sendToServerBasket(product) {
 
 function updateCartCount() {
     try {
-        const basket = JSON.parse(localStorage.getItem('basket')) || { items: [] };
-        const totalItems = basket.items ?
-            basket.items.reduce((sum, item) => sum + (item.quantity || 0), 0) : 0;
+        const basket = JSON.parse(localStorage.getItem('basket')) || {items: []};
+        const totalItems = basket.items ? basket.items.reduce((sum, item) => sum + (item.quantity || 0), 0) : 0;
 
         const badges = document.querySelectorAll('.cart-badge, .cart-count, .basket-count');
         badges.forEach(badge => {
@@ -203,7 +185,7 @@ function showNotification(message, type = 'success') {
 function getBasket() {
     try {
         const basketStr = localStorage.getItem('basket');
-        if (!basketStr) return { items: [] };
+        if (!basketStr) return {items: []};
 
         const basket = JSON.parse(basketStr);
 
@@ -214,11 +196,11 @@ function getBasket() {
         return basket;
     } catch (error) {
         console.error('Error getting basket:', error);
-        return { items: [] };
+        return {items: []};
     }
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log('DOM loaded, updating cart count');
     updateCartCount();
 
@@ -251,7 +233,6 @@ function addBasketStyles() {
     const style = document.createElement('style');
     style.id = 'basket-styles';
     style.textContent = `
-        /* Стили для круглых розовых кнопок в корзине */
         .quantity-controls {
             display: flex;
             align-items: center;
@@ -305,7 +286,6 @@ function addBasketStyles() {
             outline: none;
         }
         
-        /* Кнопка удалить - круглая розовая */
         .remove-btn {
             width: 45px;
             height: 45px;
@@ -340,7 +320,6 @@ function addBasketStyles() {
             line-height: 1;
         }
         
-        /* Кнопка очистки корзины */
         #clear-basket-btn {
             background: linear-gradient(135deg, #e91e63, #c2185b);
             color: white;
@@ -363,7 +342,6 @@ function addBasketStyles() {
             background: linear-gradient(135deg, #c2185b, #9c0d3d);
         }
         
-        /* Стили для элементов корзины - БЕЗ КАРТИНКИ */
         .basket-item {
             display: flex;
             align-items: flex-start;
@@ -413,7 +391,6 @@ function addBasketStyles() {
             margin-left: 15px;
         }
         
-        /* Адаптивность для мобильных */
         @media (max-width: 768px) {
             .quantity-controls button,
             .remove-btn {
@@ -606,12 +583,12 @@ function updateBasketSummary(basket) {
 function initClearButton() {
     const clearBtn = document.getElementById('clear-basket-btn');
     if (clearBtn) {
-        clearBtn.addEventListener('click', function(e) {
+        clearBtn.addEventListener('click', function (e) {
             e.preventDefault();
             if (confirm('Вы уверены, что хотите очистить всю корзину?')) {
                 try {
                     localStorage.removeItem('basket');
-                    updateBasketPageDisplay({ items: [] });
+                    updateBasketPageDisplay({items: []});
                     updateCartCount();
                     showNotification('Корзина очищена', 'success');
                 } catch (error) {

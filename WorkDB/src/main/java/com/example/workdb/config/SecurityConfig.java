@@ -27,7 +27,6 @@ public class SecurityConfig {
                                 "/admin/flowers/delete-ajax/**"
                         )
                 )
-
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/admin/flowers/add-ajax",

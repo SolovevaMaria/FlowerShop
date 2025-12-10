@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initProductsFilters();
 });
 
@@ -39,7 +39,7 @@ function initProductsFilters() {
             const newButton = button.cloneNode(true);
             button.parentNode.replaceChild(newButton, button);
 
-            newButton.addEventListener('click', function() {
+            newButton.addEventListener('click', function () {
                 const productId = this.getAttribute('data-product-id');
                 const productName = this.getAttribute('data-product-name');
                 const productPrice = this.getAttribute('data-product-price');
@@ -50,11 +50,7 @@ function initProductsFilters() {
                     window.addToCart(productId, productName, productPrice, productType, productImage);
                 } else {
                     console.log('Добавление в корзину:', {
-                        id: productId,
-                        name: productName,
-                        price: productPrice,
-                        type: productType,
-                        image: productImage
+                        id: productId, name: productName, price: productPrice, type: productType, image: productImage
                     });
                 }
             });
@@ -69,7 +65,7 @@ function initProductsFilters() {
     }
 
     function applyFilters() {
-        // const selectedCategory = categoryFilter ? categoryFilter.value : 'all';
+
         const selectedPrice = priceFilter ? priceFilter.value : 'all';
         const selectedSort = sortFilter ? sortFilter.value : 'popular';
 
@@ -92,35 +88,6 @@ function initProductsFilters() {
 
         let filteredProducts = originalProductCards.slice();
 
-        // if (selectedCategory !== 'all') {
-        //     filteredProducts = filteredProducts.filter(card => {
-        //         const title = card.querySelector('.product-title').textContent.toLowerCase();
-        //         const description = card.querySelector('.product-description')?.textContent.toLowerCase() || '';
-        //
-        //         const categoryKeywords = {
-        //             'carnations': ['гвоздик', 'гвоздики', 'гвоздикой', 'гвоздиками', 'carnation'],
-        //             'gerberas': ['гербер', 'герберы', 'герберой', 'герберами', 'gerbera'],
-        //             'hydrangeas': ['гортенз', 'гортензии', 'гортензией', 'гортензиями', 'hydrangea'],
-        //             'lilies': ['лили', 'лилии', 'лилией', 'лилиями', 'lily'],
-        //             'orchids': ['орхиде', 'орхидеи', 'орхидеей', 'орхидеями', 'orchid'],
-        //             'roses': ['роз', 'розы', 'розой', 'розами', 'rose'],
-        //             'tulips': ['тюльпан', 'тюльпаны', 'тюльпаном', 'тюльпанами', 'tulip'],
-        //             'chrysanthemums': ['хризантем', 'хризантемы', 'хризантемой', 'хризантемами', 'chrysanthemum'],
-        //             'freesia': ['фрези', 'фрезии', 'фрезией', 'фрезиями', 'freesia']
-        //         };
-        //
-        //         const keywords = categoryKeywords[selectedCategory] || [];
-        //         const found = keywords.some(keyword =>
-        //             title.includes(keyword) || description.includes(keyword)
-        //         );
-        //
-        //         if (selectedCategory !== 'all') {
-        //             console.log(`Категория ${selectedCategory}: "${title}" - найдено: ${found}`);
-        //         }
-        //
-        //         return found;
-        //     });
-        // }
 
         if (selectedPrice !== 'all') {
             console.log('=== ФИЛЬТРАЦИЯ ПО ЦЕНЕ ' + selectedPrice + ' ===');
@@ -160,10 +127,14 @@ function initProductsFilters() {
             const nameB = b.querySelector('.product-title').textContent;
 
             switch (selectedSort) {
-                case 'price-low': return priceA - priceB;
-                case 'price-high': return priceB - priceA;
-                case 'name': return nameA.localeCompare(nameB);
-                default: return 0;
+                case 'price-low':
+                    return priceA - priceB;
+                case 'price-high':
+                    return priceB - priceA;
+                case 'name':
+                    return nameA.localeCompare(nameB);
+                default:
+                    return 0;
             }
         });
 
@@ -215,19 +186,19 @@ function initProductsFilters() {
             margin-top: 8px;
         `;
 
-        resetBtn.addEventListener('mouseenter', function() {
+        resetBtn.addEventListener('mouseenter', function () {
             this.style.background = 'linear-gradient(135deg, #5a6268, #343a40)';
             this.style.transform = 'translateY(-3px)';
             this.style.boxShadow = '0 8px 25px rgba(108, 117, 125, 0.4)';
         });
 
-        resetBtn.addEventListener('mouseleave', function() {
+        resetBtn.addEventListener('mouseleave', function () {
             this.style.background = 'linear-gradient(135deg, #6c757d, #495057)';
             this.style.transform = 'translateY(0)';
             this.style.boxShadow = '0 4px 15px rgba(108, 117, 125, 0.3)';
         });
 
-        resetBtn.addEventListener('click', function() {
+        resetBtn.addEventListener('click', function () {
 
             if (categoryFilter) categoryFilter.value = 'all';
             if (priceFilter) priceFilter.value = 'all';

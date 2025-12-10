@@ -39,7 +39,6 @@ public class Bouquets {
     }
     @PostLoad
     public void afterLoad() {
-        System.out.println("=== ENTITY POSTLOAD DEBUG ===");
         System.out.println("ID: " + this.id);
         System.out.println("bouquetName field value: '" + this.bouquetName + "'");
         System.out.println("descriptionBouquet field value: '" + this.descriptionBouquet + "'");

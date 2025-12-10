@@ -18,33 +18,33 @@ public class HomeController {
     @Autowired
     private BouquetService bouquetService;
 
-@GetMapping({"/", "/index"})
-public String home(Authentication authentication, Model model) {
-    try {
-        List<BouquetsDTO> allBouquets = bouquetService.getAllBouquetsDTO();
-        List<BouquetsDTO> featuredBouquets = allBouquets.stream()
-                .limit(3)
-                .collect(Collectors.toList());
+    @GetMapping({"/", "/index"})
+    public String home(Authentication authentication, Model model) {
+        try {
+            List<BouquetsDTO> allBouquets = bouquetService.getAllBouquetsDTO();
+            List<BouquetsDTO> featuredBouquets = allBouquets.stream()
+                    .limit(3)
+                    .collect(Collectors.toList());
 
-        model.addAttribute("bouquets", featuredBouquets);
+            model.addAttribute("bouquets", featuredBouquets);
 
-        if (authentication != null && authentication.isAuthenticated()) {
-            model.addAttribute("username", authentication.getName());
-            model.addAttribute("isAuthenticated", true);
-            boolean isAdmin = authentication.getAuthorities().stream()
-                    .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
-            model.addAttribute("isAdmin", isAdmin);
-        } else {
-            model.addAttribute("isAuthenticated", false);
-            model.addAttribute("isAdmin", false);
+            if (authentication != null && authentication.isAuthenticated()) {
+                model.addAttribute("username", authentication.getName());
+                model.addAttribute("isAuthenticated", true);
+                boolean isAdmin = authentication.getAuthorities().stream()
+                        .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
+                model.addAttribute("isAdmin", isAdmin);
+            } else {
+                model.addAttribute("isAuthenticated", false);
+                model.addAttribute("isAdmin", false);
+            }
+
+            return "flowers/index";
+        } catch (Exception e) {
+            model.addAttribute("bouquets", List.of());
+            return "flowers/index";
         }
-
-        return "flowers/index";
-    } catch (Exception e) {
-        model.addAttribute("bouquets", List.of());
-        return "flowers/index";
     }
-}
 
     @GetMapping("/buy-now")
     public String buyNowFromHome() {

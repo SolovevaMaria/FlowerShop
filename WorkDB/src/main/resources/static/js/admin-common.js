@@ -1,5 +1,4 @@
-// Инициализация при загрузке страницы
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log('DOM loaded, initializing admin scripts...');
 
     const csrfToken = document.querySelector('input[name="_csrf"]')?.value || '';
@@ -42,7 +41,7 @@ function initTooltips() {
 }
 
 function initCommonFunctions() {
-    setTimeout(function() {
+    setTimeout(function () {
         document.querySelectorAll('.alert').forEach(alert => {
             try {
                 const bsAlert = new bootstrap.Alert(alert);
@@ -60,25 +59,15 @@ function initCommonFunctions() {
 
 // Поиск по таблицам
 function initSearch() {
-    const searchInput = document.getElementById('searchBouquets') ||
-        document.getElementById('searchFlowers') ||
-        document.getElementById('searchFeeds') ||
-        document.getElementById('searchPapers') ||
-        document.getElementById('searchUsers') ||
-        document.getElementById('searchOrders');
+    const searchInput = document.getElementById('searchBouquets') || document.getElementById('searchFlowers') || document.getElementById('searchFeeds') || document.getElementById('searchPapers') || document.getElementById('searchUsers') || document.getElementById('searchOrders');
 
     if (searchInput) {
         console.log('Search input found:', searchInput.id);
-        searchInput.addEventListener('input', function() {
+        searchInput.addEventListener('input', function () {
             const query = this.value.toLowerCase();
             let rowsSelector = '';
 
-            if (this.id === 'searchBouquets') rowsSelector = '.bouquet-row';
-            else if (this.id === 'searchFlowers') rowsSelector = '.flower-row';
-            else if (this.id === 'searchFeeds') rowsSelector = '.feed-row';
-            else if (this.id === 'searchPapers') rowsSelector = '.paper-row';
-            else if (this.id === 'searchUsers') rowsSelector = '.user-row';
-            else if (this.id === 'searchOrders') rowsSelector = '.order-row';
+            if (this.id === 'searchBouquets') rowsSelector = '.bouquet-row'; else if (this.id === 'searchFlowers') rowsSelector = '.flower-row'; else if (this.id === 'searchFeeds') rowsSelector = '.feed-row'; else if (this.id === 'searchPapers') rowsSelector = '.paper-row'; else if (this.id === 'searchUsers') rowsSelector = '.user-row'; else if (this.id === 'searchOrders') rowsSelector = '.order-row';
 
             const rows = document.querySelectorAll(rowsSelector);
             console.log('Filtering rows:', rows.length);
@@ -97,7 +86,7 @@ function initSearch() {
     // Фильтрация (заказы)
     const statusFilter = document.getElementById('statusFilter');
     if (statusFilter) {
-        statusFilter.addEventListener('change', function() {
+        statusFilter.addEventListener('change', function () {
             const selectedStatus = this.value;
             const rows = document.querySelectorAll('.order-row');
 
@@ -115,7 +104,7 @@ function initSearch() {
     // Фильтрация (пользователи)
     const roleFilter = document.getElementById('roleFilter');
     if (roleFilter) {
-        roleFilter.addEventListener('change', function() {
+        roleFilter.addEventListener('change', function () {
             const selectedRole = this.value;
             const rows = document.querySelectorAll('.user-row');
 
@@ -159,7 +148,7 @@ function initBouquetsPage() {
 
     // Редактирование букета
     document.querySelectorAll('.edit-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
             const description = this.getAttribute('data-description') || '';
@@ -186,7 +175,7 @@ function initBouquetsPage() {
 
     // Удаление букета
     document.querySelectorAll('.delete-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
 
@@ -202,7 +191,7 @@ function initFlowersPage() {
 
     // Редактирование цветка
     document.querySelectorAll('.edit-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
             const description = this.getAttribute('data-description') || '';
@@ -229,7 +218,7 @@ function initFlowersPage() {
 
     // Удаление цветка
     document.querySelectorAll('.delete-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
 
@@ -245,7 +234,7 @@ function initFeedsPage() {
 
     // Редактирование ленты
     document.querySelectorAll('.edit-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
             const price = this.getAttribute('data-price');
@@ -265,7 +254,7 @@ function initFeedsPage() {
 
     // Удаление ленты
     document.querySelectorAll('.delete-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
 
@@ -281,7 +270,7 @@ function initPapersPage() {
 
     // Редактирование бумаги
     document.querySelectorAll('.edit-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
             const price = this.getAttribute('data-price');
@@ -301,7 +290,7 @@ function initPapersPage() {
 
     // Удаление бумаги
     document.querySelectorAll('.delete-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const id = this.getAttribute('data-id');
             const name = this.getAttribute('data-name');
 
@@ -317,7 +306,7 @@ function initUsersPage() {
 
     // Сделать администратором
     document.querySelectorAll('.make-admin-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const userId = this.getAttribute('data-id');
             const username = this.getAttribute('data-username');
 
@@ -329,7 +318,7 @@ function initUsersPage() {
 
     // Сделать пользователем
     document.querySelectorAll('.make-user-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const userId = this.getAttribute('data-id');
             const username = this.getAttribute('data-username');
 
@@ -341,7 +330,7 @@ function initUsersPage() {
 
     // Удалить пользователя
     document.querySelectorAll('.delete-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const userId = this.getAttribute('data-id');
             const username = this.getAttribute('data-username');
 
@@ -356,7 +345,7 @@ function initOrdersPage() {
     console.log('Setting up orders page handlers...');
 
     document.querySelectorAll('.view-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const orderId = this.getAttribute('data-id');
             window.location.href = '/admin/orders/' + orderId + '/details';
         });
@@ -364,7 +353,7 @@ function initOrdersPage() {
 
     // Изменение статуса заказа
     document.querySelectorAll('.edit-btn').forEach(button => {
-        button.addEventListener('click', function() {
+        button.addEventListener('click', function () {
             const orderId = this.getAttribute('data-id');
             const currentStatus = this.getAttribute('data-status');
 
@@ -409,7 +398,7 @@ function initOrdersPage() {
             const modal = new bootstrap.Modal(statusModal);
             modal.show();
 
-            statusModal.addEventListener('hidden.bs.modal', function() {
+            statusModal.addEventListener('hidden.bs.modal', function () {
                 modalContainer.remove();
             });
         });
@@ -463,7 +452,7 @@ function previewNewImage(input) {
 
         const reader = new FileReader();
 
-        reader.onload = function(e) {
+        reader.onload = function (e) {
             preview.src = e.target.result;
             preview.style.display = 'block';
             placeholder.style.display = 'none';
@@ -481,7 +470,7 @@ function initFormValidation() {
 
     if (!form) return;
 
-    form.addEventListener('submit', function(event) {
+    form.addEventListener('submit', function (event) {
         let isValid = true;
 
         const requiredFields = form.querySelectorAll('[required]');
@@ -510,12 +499,12 @@ function initFormValidation() {
     });
 
     form.querySelectorAll('input, textarea').forEach(field => {
-        field.addEventListener('input', function() {
+        field.addEventListener('input', function () {
             this.classList.remove('is-invalid');
         });
     });
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     initFormValidation();
 });

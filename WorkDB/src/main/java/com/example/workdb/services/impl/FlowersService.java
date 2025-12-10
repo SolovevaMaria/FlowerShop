@@ -123,7 +123,7 @@ public List<FlowersDTO> getAllFlowersDTO() {
     public List<FlowersDTO> getFlowersByPriceRange(Double minPrice, Double maxPrice) {
         return flowerRepository.findAll().stream()
                 .filter(flower -> {
-                    Double price = flower.getPrice(); // Получаем Double напрямую
+                    Double price = flower.getPrice();
                     return price != null && price >= minPrice && price <= maxPrice;
                 })
                 .map(this::convertToDTO)

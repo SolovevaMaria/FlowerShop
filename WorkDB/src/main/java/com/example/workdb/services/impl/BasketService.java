@@ -52,7 +52,7 @@ public class BasketService {
                         Bascket newBasket = new Bascket(user);
                         Bascket savedBasket = basketRepository.save(newBasket);
                         user.setBasket(savedBasket);
-                        userRepository.save(user); // Сохраняем пользователя с корзиной
+                        userRepository.save(user);
                         return savedBasket;
                     });
 

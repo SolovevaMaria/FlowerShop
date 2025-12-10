@@ -65,7 +65,7 @@ public class OrderDTO {
                 ", customerEmail='" + customerEmail + '\'' +
                 ", deliveryAddress='" + deliveryAddress + '\'' +
                 ", paymentMethod='" + paymentMethod + '\'' +
-                ", status='" + status + '\'' + // ДОБАВЬТЕ
+                ", status='" + status + '\'' +
                 '}';
     }
 

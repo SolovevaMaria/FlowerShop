@@ -18,39 +18,30 @@ public class FlowersController {
     @Autowired
     private FlowersService flowersService;
 
-@GetMapping
-public String getAllFlowers(
-        @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "9") int size,
-        Authentication authentication,
-        Model model) {
+    @GetMapping
+    public String getAllFlowers(@RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "9") int size, Authentication authentication, Model model) {
 
-    Page<FlowersDTO> flowersPage = flowersService.getAllFlowersPaginated(page, size);
-    model.addAttribute("flowers", flowersPage.getContent());
-    model.addAttribute("currentPage", page);
-    model.addAttribute("totalPages", flowersPage.getTotalPages());
-    model.addAttribute("totalItems", flowersPage.getTotalElements());
+        Page<FlowersDTO> flowersPage = flowersService.getAllFlowersPaginated(page, size);
+        model.addAttribute("flowers", flowersPage.getContent());
+        model.addAttribute("currentPage", page);
+        model.addAttribute("totalPages", flowersPage.getTotalPages());
+        model.addAttribute("totalItems", flowersPage.getTotalElements());
 
-    if (authentication != null && authentication.isAuthenticated() &&
-            !authentication.getName().equals("anonymousUser")) {
-        model.addAttribute("username", authentication.getName());
-        model.addAttribute("isAuthenticated", true);
-        boolean isAdmin = authentication.getAuthorities().stream()
-                .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
-        model.addAttribute("isAdmin", isAdmin);
-    } else {
-        model.addAttribute("isAuthenticated", false);
-        model.addAttribute("isAdmin", false);
+        if (authentication != null && authentication.isAuthenticated() && !authentication.getName().equals("anonymousUser")) {
+            model.addAttribute("username", authentication.getName());
+            model.addAttribute("isAuthenticated", true);
+            boolean isAdmin = authentication.getAuthorities().stream().anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
+            model.addAttribute("isAdmin", isAdmin);
+        } else {
+            model.addAttribute("isAuthenticated", false);
+            model.addAttribute("isAdmin", false);
+        }
+
+        return "flowers/sborkaFlowers";
     }
 
-    return "flowers/sborkaFlowers";
-}
     @GetMapping("/search")
-    public String searchFlowers(
-            @RequestParam String query,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "9") int size,
-            Model model) {
+    public String searchFlowers(@RequestParam String query, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "9") int size, Model model) {
 
         Page<FlowersDTO> flowersPage = flowersService.getAllFlowersPaginated(page, size);
         model.addAttribute("flowers", flowersPage.getContent());

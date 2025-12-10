@@ -16,9 +16,9 @@ function detectEndpoint() {
     } else if (path.includes('sborkaPackage.html') || path === '/papers') {
         return '/api/papers';
     } else if (path.includes('bouquets') || path === '/bouquets') {
-        return '/api/bouquets'; // ДОБАВЬТЕ ЭТУ СТРОКУ
+        return '/api/bouquets';
     } else {
-        return '/api/bouquets'; // по умолчанию
+        return '/api/bouquets';
     }
 }
 
@@ -105,7 +105,7 @@ function changePage(newPage) {
     currentPage = newPage;
     loadPageData(currentPage);
     updatePagination();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
 function loadPageData(page) {
@@ -115,7 +115,6 @@ function loadPageData(page) {
         .then(response => response.json())
         .then(data => {
             updateProductsDisplay(data.content);
-            // Обновляем totalItems на случай изменения данных
             totalItems = data.totalElements;
             totalPages = Math.ceil(totalItems / itemsPerPage);
         })
@@ -128,9 +127,7 @@ function updateProductsDisplay(products) {
     const productsContainer = document.querySelector('.products-grid, .flowers-carousel-track');
     if (!productsContainer) return;
 
-    const productType = currentEndpoint.includes('flowers') ? 'FLOWER' :
-        currentEndpoint.includes('feed') ? 'FEED' :
-            currentEndpoint.includes('papers') ? 'PAPER' : 'BOUQUET';
+    const productType = currentEndpoint.includes('flowers') ? 'FLOWER' : currentEndpoint.includes('feed') ? 'FEED' : currentEndpoint.includes('papers') ? 'PAPER' : 'BOUQUET';
 
     productsContainer.innerHTML = products.map(product => {
         const name = product.flower || product.feed || product.paper || product.bouquetName || 'Товар';

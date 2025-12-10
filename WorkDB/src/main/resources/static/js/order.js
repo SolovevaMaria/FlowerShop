@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     console.log('Checkout page loaded');
     displayOrderItems();
     initToggleHandlers();
@@ -9,13 +9,11 @@ function getOrderData() {
         if (typeof window.getBasket === 'function') {
             const basket = window.getBasket();
             return {
-                items: basket.items || [],
-                total: basket.totalAmount || 0,
-                totalItems: basket.totalItems || 0
+                items: basket.items || [], total: basket.totalAmount || 0, totalItems: basket.totalItems || 0
             };
         }
 
-        const basket = JSON.parse(localStorage.getItem('basket')) || { items: [] };
+        const basket = JSON.parse(localStorage.getItem('basket')) || {items: []};
         return {
             items: basket.items || [],
             total: basket.totalAmount || basket.items.reduce((sum, item) => sum + (item.price * item.quantity), 0) || 0,
@@ -23,7 +21,7 @@ function getOrderData() {
         };
     } catch (error) {
         console.error('Error getting basket data:', error);
-        return { items: [], total: 0, totalItems: 0 };
+        return {items: [], total: 0, totalItems: 0};
     }
 }
 
@@ -65,7 +63,7 @@ function displayOrderItems() {
 
 function initToggleHandlers() {
     document.querySelectorAll('#payment-method .toggle-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function () {
             document.querySelectorAll('#payment-method .toggle-btn').forEach(b => b.classList.remove('active'));
             this.classList.add('active');
 
@@ -82,7 +80,7 @@ function initToggleHandlers() {
     });
 
     document.querySelectorAll('#delivery-method .toggle-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function () {
             document.querySelectorAll('#delivery-method .toggle-btn').forEach(b => b.classList.remove('active'));
             this.classList.add('active');
 
@@ -99,7 +97,7 @@ function initToggleHandlers() {
     });
 }
 
-window.processPayment = function() {
+window.processPayment = function () {
     const cardNumber = document.querySelector('#card-payment input[placeholder="Номер карты"]')?.value;
     const cvc = document.querySelector('#card-payment input[placeholder="CVC"]')?.value;
 
@@ -116,7 +114,7 @@ window.processPayment = function() {
     alert('Оплата картой успешно обработана!');
 }
 
-window.submitOrder = function() {
+window.submitOrder = function () {
     const form = document.getElementById('order-form');
     if (!form.checkValidity()) {
         alert('Пожалуйста, заполните все обязательные поля');
@@ -218,9 +216,7 @@ window.submitOrder = function() {
         } else {
             console.log('В истории мало записей, пробуем перейти на главную...');
 
-            const homeLink = document.querySelector('a[href="/"]') ||
-                document.querySelector('a.back-btn[href]') ||
-                document.querySelector('a[th\\:href="@{/}"]');
+            const homeLink = document.querySelector('a[href="/"]') || document.querySelector('a.back-btn[href]') || document.querySelector('a[th\\:href="@{/}"]');
 
             if (homeLink && homeLink.href) {
                 console.log('Найдена ссылка на главную:', homeLink.href);
@@ -236,9 +232,8 @@ window.submitOrder = function() {
 
 function updateCartCount() {
     try {
-        const basket = JSON.parse(localStorage.getItem('basket')) || { items: [] };
-        const totalItems = basket.items ?
-            basket.items.reduce((sum, item) => sum + (item.quantity || 0), 0) : 0;
+        const basket = JSON.parse(localStorage.getItem('basket')) || {items: []};
+        const totalItems = basket.items ? basket.items.reduce((sum, item) => sum + (item.quantity || 0), 0) : 0;
 
         const badges = document.querySelectorAll('.cart-badge, .cart-count, .basket-count');
         badges.forEach(badge => {

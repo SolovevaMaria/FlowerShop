@@ -12,23 +12,18 @@ public class LayoutController {
         return "layout/header :: header";
     }
 
-
     @GetMapping("/layout/footer")
     public String getFooter() {
         return "layout/footer :: footer";
     }
-
 
     @GetMapping("/layout/navigation")
     public String getNavigation() {
         return "layout/navigation :: navigation";
     }
 
-
     @GetMapping("/layout/sidebar")
     public String getSidebar() {
         return "layout/sidebar :: sidebar";
     }
-
-
 }

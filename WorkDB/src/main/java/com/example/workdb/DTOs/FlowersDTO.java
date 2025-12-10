@@ -1,7 +1,7 @@
 package com.example.workdb.DTOs;
 
 public class FlowersDTO {
-    private Long id; // ДОБАВЛЕНО: поле id
+    private Long id;
     private String flower;
     private String description;
     private Double price;
